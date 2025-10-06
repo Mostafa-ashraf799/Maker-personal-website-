@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي والمشاريع</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #1e90ff 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #000000 0%, #0f3460 50%, #1e90ff 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .share-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin: 10px;
+        }
+
+        .share-btn:hover {
+            background: white;
+            color: #0f3460;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .profile-section {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .profile-image-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #1e90ff;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #999;
+        }
+
+        .upload-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #0f3460;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .input-group {
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: #1e90ff;
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .projects-section {
+            padding: 40px;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .project-image-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-image-placeholder {
+            font-size: 48px;
+            color: #ccc;
+        }
+
+        .project-upload-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: #0f3460;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .project-upload-btn:hover {
+            background: #1e90ff;
+        }
+
+        .project-input {
+            margin: 15px 0;
+        }
+
+        .project-input input,
+        .project-input textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .project-input textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .add-project-btn {
+            background: linear-gradient(135deg, #000000 0%, #0f3460 50%, #1e90ff 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: all 0.3s;
+        }
+
+        .add-project-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(30, 144, 255, 0.4);
+        }
+
+        .remove-project-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .remove-project-btn:hover {
+            background: #c0392b;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #27ae60;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>الملف الشخصي والمشاريع</h1>
+            <div>
+                <button class="share-btn" onclick="shareProfile()">📤 مشاركة الصفحة</button>
+                <button class="share-btn" onclick="downloadWebsite()">💾 تنزيل الموقع</button>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <div class="profile-image-container">
+                <div class="profile-image" id="profileImage">👤</div>
+                <button class="upload-btn" onclick="document.getElementById('imageUpload').click()">📷</button>
+                <input type="file" id="imageUpload" accept="image/*" onchange="handleImageUpload(event)">
+            </div>
+
+            <div class="input-group">
+                <label>الاسم</label>
+                <input type="text" id="userName" placeholder="أدخل اسمك">
+            </div>
+
+            <div class="input-group">
+                <label>نبذة عنك</label>
+                <textarea id="userBio" placeholder="اكتب نبذة مختصرة عن نفسك ومهاراتك"></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>اختر ألوان الموقع</label>
+                <div style="display: flex; gap: 20px; justify-content: center; margin-top: 10px;">
+                    <div>
+                        <label style="font-size: 14px; margin-bottom: 5px;">اللون الأساسي</label>
+                        <input type="color" id="primaryColor" value="#000000" onchange="updateColors()" style="width: 80px; height: 40px; border: none; border-radius: 8px; cursor: pointer;">
+                    </div>
+                    <div>
+                        <label style="font-size: 14px; margin-bottom: 5px;">اللون الثانوي</label>
+                        <input type="color" id="secondaryColor" value="#1e90ff" onchange="updateColors()" style="width: 80px; height: 40px; border: none; border-radius: 8px; cursor: pointer;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="projects-section">
+            <h2 class="section-title">مشاريعي</h2>
+            <div id="projectsContainer"></div>
+            <button class="add-project-btn" onclick="addProject()">➕ إضافة مشروع جديد</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let projects = [];
+        let profileData = {
+            image: '',
+            name: '',
+            bio: ''
+        };
+        let siteColors = {
+            primary: '#000000',
+            secondary: '#1e90ff'
+        };
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = 'profile-image';
+                    document.getElementById('profileImage').innerHTML = '';
+                    document.getElementById('profileImage').appendChild(img);
+                    profileData.image = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleProjectImageUpload(event, projectId) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    updateProject(projectId, 'image', e.target.result);
+                    renderProjects();
+                    showToast('تم إضافة الصورة للمشروع');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function updateColors() {
+            siteColors.primary = document.getElementById('primaryColor').value;
+            siteColors.secondary = document.getElementById('secondaryColor').value;
+            
+            applyColors();
+            showToast('تم تحديث الألوان');
+        }
+
+        function applyColors() {
+            const lightenColor = (color, percent) => {
+                const num = parseInt(color.replace("#",""), 16);
+                const amt = Math.round(2.55 * percent);
+                const R = (num >> 16) + amt;
+                const G = (num >> 8 & 0x00FF) + amt;
+                const B = (num & 0x0000FF) + amt;
+                return "#" + (0x1000000 + (R<255?R<1?0:R:255)*0x10000 + (G<255?G<1?0:G:255)*0x100 + (B<255?B<1?0:B:255)).toString(16).slice(1);
+            };
+
+            const mid1 = lightenColor(siteColors.primary, 10);
+            const mid2 = lightenColor(siteColors.primary, 20);
+            const mid3 = lightenColor(siteColors.primary, 30);
+
+            document.body.style.background = `linear-gradient(135deg, ${siteColors.primary} 0%, ${mid1} 25%, ${mid2} 50%, ${mid3} 75%, ${siteColors.secondary} 100%)`;
+            document.querySelector('.header').style.background = `linear-gradient(135deg, ${siteColors.primary} 0%, ${mid3} 50%, ${siteColors.secondary} 100%)`;
+            
+            document.querySelectorAll('.profile-image').forEach(el => {
+                if (el.style.border) el.style.borderColor = siteColors.secondary;
+            });
+            
+            document.querySelector('.upload-btn').style.background = mid3;
+            document.querySelector('.add-project-btn').style.background = `linear-gradient(135deg, ${siteColors.primary} 0%, ${mid3} 50%, ${siteColors.secondary} 100%)`;
+            
+            document.querySelectorAll('.project-upload-btn').forEach(btn => {
+                btn.style.background = mid3;
+            });
+        }
+
+        function addProject() {
+            const projectId = 'project_' + Date.now();
+            projects.push({
+                id: projectId,
+                title: '',
+                link: '',
+                description: '',
+                image: ''
+            });
+            renderProjects();
+            showToast('تم إضافة مشروع جديد');
+        }
+
+        function removeProject(projectId) {
+            projects = projects.filter(p => p.id !== projectId);
+            renderProjects();
+            showToast('تم حذف المشروع');
+        }
+
+        function renderProjects() {
+            const container = document.getElementById('projectsContainer');
+            container.innerHTML = '';
+
+            projects.forEach((project, index) => {
+                const card = document.createElement('div');
+                card.className = 'project-card';
+                
+                const imageDisplay = project.image 
+                    ? `<img src="${project.image}" class="project-image">`
+                    : `<div class="project-image-placeholder">🖼️</div>`;
+                
+                card.innerHTML = `
+                    <h3>مشروع ${index + 1}</h3>
+                    <div class="project-image-container">
+                        ${imageDisplay}
+                        <button class="project-upload-btn" onclick="document.getElementById('projectImg_${project.id}').click()">📷 إضافة صورة</button>
+                        <input type="file" id="projectImg_${project.id}" accept="image/*" style="display:none" onchange="handleProjectImageUpload(event, '${project.id}')">
+                    </div>
+                    <div class="project-input">
+                        <label>عنوان المشروع</label>
+                        <input type="text" placeholder="اسم المشروع" 
+                               value="${project.title}"
+                               onchange="updateProject('${project.id}', 'title', this.value)">
+                    </div>
+                    <div class="project-input">
+                        <label>رابط المشروع</label>
+                        <input type="url" placeholder="https://example.com" 
+                               value="${project.link}"
+                               onchange="updateProject('${project.id}', 'link', this.value)">
+                    </div>
+                    <div class="project-input">
+                        <label>وصف المشروع</label>
+                        <textarea placeholder="اكتب وصفاً تفصيلياً للمشروع"
+                                  onchange="updateProject('${project.id}', 'description', this.value)">${project.description}</textarea>
+                    </div>
+                    <button class="remove-project-btn" onclick="removeProject('${project.id}')">🗑️ حذف المشروع</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function updateProject(id, field, value) {
+            const project = projects.find(p => p.id === id);
+            if (project) {
+                project[field] = value;
+            }
+        }
+
+        function shareProfile() {
+            profileData.name = document.getElementById('userName').value;
+            profileData.bio = document.getElementById('userBio').value;
+
+            const data = {
+                profile: profileData,
+                projects: projects
+            };
+
+            const encodedData = btoa(encodeURIComponent(JSON.stringify(data)));
+            const shareUrl = window.location.href.split('?')[0] + '?data=' + encodedData;
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    showToast('تم نسخ رابط المشاركة! يمكنك إرساله لأي شخص');
+                });
+            } else {
+                showToast('الرابط جاهز للمشاركة');
+                prompt('انسخ هذا الرابط:', shareUrl);
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function downloadWebsite() {
+            profileData.name = document.getElementById('userName').value;
+            profileData.bio = document.getElementById('userBio').value;
+
+            const htmlContent = generateStaticHTML();
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'portfolio.html';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم تنزيل الموقع بنجاح! 🎉');
+        }
+
+        function generateStaticHTML() {
+            const projectsHTML = projects.map((project, index) => {
+                const projectImageHTML = project.image 
+                    ? `<div class="project-image-container">
+                           <img src="${project.image}" class="project-image">
+                       </div>`
+                    : '';
+                
+                return `
+                <div class="project-card">
+                    <h3>مشروع ${index + 1}</h3>
+                    ${projectImageHTML}
+                    <div class="project-input">
+                        <label>عنوان المشروع</label>
+                        <input type="text" value="${project.title}" readonly>
+                    </div>
+                    <div class="project-input">
+                        <label>رابط المشروع</label>
+                        <input type="url" value="${project.link}" readonly>
+                    </div>
+                    <div class="project-input">
+                        <label>وصف المشروع</label>
+                        <textarea readonly>${project.description}</textarea>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            const imageHTML = profileData.image 
+                ? `<img src="${profileData.image}" class="profile-image">`
+                : `<div class="profile-image">👤</div>`;
+
+            const lightenColor = (color, percent) => {
+                const num = parseInt(color.replace("#",""), 16);
+                const amt = Math.round(2.55 * percent);
+                const R = (num >> 16) + amt;
+                const G = (num >> 8 & 0x00FF) + amt;
+                const B = (num & 0x0000FF) + amt;
+                return "#" + (0x1000000 + (R<255?R<1?0:R:255)*0x10000 + (G<255?G<1?0:G:255)*0x100 + (B<255?B<1?0:B:255)).toString(16).slice(1);
+            };
+
+            const mid1 = lightenColor(siteColors.primary, 10);
+            const mid2 = lightenColor(siteColors.primary, 20);
+            const mid3 = lightenColor(siteColors.primary, 30);
+
+            return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${profileData.name || 'الملف الشخصي'}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, ${siteColors.primary} 0%, ${mid1} 25%, ${mid2} 50%, ${mid3} 75%, ${siteColors.secondary} 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, ${siteColors.primary} 0%, ${mid3} 50%, ${siteColors.secondary} 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .profile-section {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid ${siteColors.secondary};
+            background: #f0f0f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            background: #f8f9fa;
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .projects-section {
+            padding: 40px;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .project-image-container {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-input {
+            margin: 15px 0;
+        }
+
+        .project-input label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .project-input input,
+        .project-input textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #f8f9fa;
+        }
+
+        .project-input textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>الملف الشخصي والمشاريع</h1>
+        </div>
+
+        <div class="profile-section">
+            ${imageHTML}
+
+            <div class="input-group">
+                <label>الاسم</label>
+                <input type="text" value="${profileData.name}" readonly>
+            </div>
+
+            <div class="input-group">
+                <label>نبذة عنك</label>
+                <textarea readonly>${profileData.bio}</textarea>
+            </div>
+        </div>
+
+        <div class="projects-section">
+            <h2 class="section-title">مشاريعي</h2>
+            ${projectsHTML}
+        </div>
+    </div>
+</body>
+</html>`;
+        }
+
+        function loadSharedData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const data = urlParams.get('data');
+            
+            if (data) {
+                try {
+                    const decoded = JSON.parse(decodeURIComponent(atob(data)));
+                    
+                    if (decoded.profile.image) {
+                        const img = document.createElement('img');
+                        img.src = decoded.profile.image;
+                        img.className = 'profile-image';
+                        document.getElementById('profileImage').innerHTML = '';
+                        document.getElementById('profileImage').appendChild(img);
+                    }
+                    
+                    document.getElementById('userName').value = decoded.profile.name || '';
+                    document.getElementById('userBio').value = decoded.profile.bio || '';
+                    
+                    document.querySelectorAll('input, textarea, button').forEach(el => {
+                        if (!el.classList.contains('share-btn')) {
+                            el.disabled = true;
+                            el.style.opacity = '0.7';
+                        }
+                    });
+                    
+                    projects = decoded.projects || [];
+                    renderProjects();
+                    
+                    document.querySelector('.add-project-btn').style.display = 'none';
+                    document.querySelectorAll('.remove-project-btn').forEach(btn => btn.style.display = 'none');
+                    document.querySelector('.upload-btn').style.display = 'none';
+                    
+                    showToast('تم تحميل البيانات المشاركة - الوضع للقراءة فقط');
+                } catch (e) {
+                    console.error('Error loading shared data:', e);
+                }
+            }
+        }
+
+        window.onload = loadSharedData;
+    </script>
+</body>
+</html>
